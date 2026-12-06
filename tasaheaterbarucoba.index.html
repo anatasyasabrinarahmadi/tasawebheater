@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Kamera</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin-top: 30px; }
+    video { width: 90%; max-width: 500px; border: 2px solid #333; border-radius: 10px; background: #000; }
+    button { margin-top: 15px; padding: 10px 20px; font-size: 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <h2>Akses Kamera Website</h2>
+  <video id="video" autoplay playsinline></video><br>
+  <button id="btnKamera">Nyalakan Kamera</button>
+
+  <script>
+    const video = document.getElementById('video');
+    const btn = document.getElementById('btnKamera');
+
+    btn.addEventListener('click', async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        video.srcObject = stream;
+      } catch (err) {
+        alert("Gagal mengakses kamera: " + err.message);
+      }
+    });
+  </script>
+
+</body>
+</html>
